@@ -67,7 +67,7 @@ export default function FeaturedProjects() {
                 <a href="https://github.com/Evanm-Whogi?tab=repositories" className="text-2xl text-muted hover:text-accent flex items-center">See all projects <Icon icon="formkit:arrowright" className="size-8 pt-1" /></a>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-               { visibleProjects.map((project) => (
+               { visibleProjects.map((project, idx) => (
                     <Card key={project.name} className="group/card flex flex-col gap-4 shadow-md">
                         <div className="flex flex-col flex-1 min-w-0 gap-3">
                             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4 gap-y-1">
@@ -97,7 +97,7 @@ export default function FeaturedProjects() {
                             aria-label={`View ${project.images.length} screenshots of ${project.name}`}
                             className="relative order-first -mx-5 -mt-5 aspect-3/1 overflow-hidden rounded-t-md border-b border-borders cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                         >
-                            <Image src={project.images[0].src} alt={project.images[0].alt} width={1024} height={512} className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/card:scale-[1.03]" />
+                            <Image src={project.images[0].src} alt={project.images[0].alt} width={1024} height={512} loading={idx < 2 ? "eager" : "lazy"} className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/card:scale-[1.03]" />
                             <span className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 rounded bg-black/65 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm">
                                 <Icon icon="material-symbols:photo-library-outline-rounded" className="size-4" />
                                 {project.images.length} screenshots
