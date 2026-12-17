@@ -20,6 +20,7 @@
     --borders: #d4d4d8;
     --muted: #6b6b6e;
     --scrollbar-thumb: #c4c4c8;
+    --paw-color: #8e8e93; /* borders colour is too pale to see paws on white */
     color-scheme: light;
 }
 
@@ -31,6 +32,7 @@
     --borders: #3C3E45;
     --muted: #9C9C9E;
     --scrollbar-thumb: #2C2E34;
+    --paw-color: var(--borders);
     color-scheme: dark;
 }
 
@@ -52,6 +54,11 @@
     font-optical-sizing: auto;
     scrollbar-color: var(--scrollbar-thumb) var(--background);
     scrollbar-width: thin;
+}
+
+/* Visible page track so the window edge reads as an edge: fixed elements (the raccoon) can't paint over the root scrollbar */
+html {
+    scrollbar-color: var(--scrollbar-thumb) var(--foreground);
 }
 
 body {
@@ -81,3 +88,92 @@ body {
 .anim-up {
     @apply transition-transform duration-300 hover:-translate-y-1.5;
 }
+
+/* Raccoon backdrop: paw trail tinted by --paw-color via mask */
+.paw-trail {
+    background-color: var(--paw-color);
+    opacity: 0.2;
+    --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cdefs%3E%3Cg id='p'%3E%3Cellipse cx='12' cy='16' rx='5' ry='4.5'/%3E%3Cellipse cx='5' cy='9' rx='1.6' ry='2.6'/%3E%3Cellipse cx='8.5' cy='5.5' rx='1.6' ry='2.6'/%3E%3Cellipse cx='12' cy='4.5' rx='1.6' ry='2.6'/%3E%3Cellipse cx='15.5' cy='5.5' rx='1.6' ry='2.6'/%3E%3Cellipse cx='19' cy='9' rx='1.6' ry='2.6'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23p' transform='translate(30 190) rotate(40 12 12)'/%3E%3Cuse href='%23p' transform='translate(80 175) rotate(50 12 12)'/%3E%3Cuse href='%23p' transform='translate(95 120) rotate(40 12 12)'/%3E%3Cuse href='%23p' transform='translate(145 105) rotate(50 12 12)'/%3E%3Cuse href='%23p' transform='translate(160 50) rotate(40 12 12)'/%3E%3Cuse href='%23p' transform='translate(210 35) rotate(50 12 12)'/%3E%3C/svg%3E");
+    mask-image: var(--paw);
+    -webkit-mask-image: var(--paw);
+}
+@keyframes paw-drift { to { transform: translate(400px, -400px); } }
+
+/* Wandering paw prints (PawWanderer): fade in quickly, then fade out over their lifetime */
+.paw-print { fill: var(--paw-color); opacity: 0; animation: paw-fade linear forwards; }
+@keyframes paw-fade { 5% { opacity: 0.35; } 100% { opacity: 0; } }
+
+/* Animation settings dialog: soft pop-in */
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+
+/* Raccoon starts hidden below the edge, pivoting on its chin so tilts and squashes keep it resting on the edge */
+.raccoon-peek { transform: translateY(100%); transform-origin: 50% 100%; }
+@keyframes raccoon-peek {
+    0%, 55%, 100% { transform: translateY(100%); }
+    62%, 85% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .paw-trail { animation: paw-drift 60s linear infinite; }
+    .raccoon-peek { animation: raccoon-peek 16s ease-in-out infinite; }
+    .anim-dialog[open] { animation: dialog-in 180ms ease-out; }
+}
+
+/* Clicked: startled hop in place, then dash past the edge from wherever it was (--from is set from JS) */
+@keyframes raccoon-flee {
+    0%, 45% { transform: var(--from); }
+    15% { transform: var(--from) translateY(-8%); }
+    100% { transform: var(--from) translateY(100%); }
+}
+.raccoon-peek.raccoon-flee { animation: raccoon-flee 0.55s ease-in forwards; }
+@keyframes raccoon-alert {
+    0% { opacity: 0; transform: translateX(-50%) scale(0.3); }
+    25% { opacity: 1; transform: translateX(-50%) scale(1.3); }
+    40%, 75% { opacity: 1; transform: translateX(-50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -8px) scale(1); }
+}
+.raccoon-alert { animation: raccoon-alert 0.55s ease-out forwards; }
+
+/* Snack visit: same 16s loop as raccoon-peek. Snack appears; raccoon peeks cautiously, spots it, hops over
+   with squash & stretch (tilting toward --dir), nibbles it in bites, does a happy wiggle, leaves.
+   Every frame lists translate/rotate/scale so they interpolate cleanly. */
+@keyframes raccoon-snack {
+    0%, 38%   { transform: translate(0, 100%) rotate(0) scale(1); animation-timing-function: ease-out; }
+    44%, 47%  { transform: translate(0, 45%) rotate(0) scale(1); animation-timing-function: ease-out; }
+    50%       { transform: translate(0, 0) rotate(0) scale(1); }
+    53%       { transform: translate(0, 0) rotate(calc(var(--dir) * 7deg)) scale(1); animation-timing-function: ease-out; }
+    55%       { transform: translate(calc(var(--dx) * 0.17), -14%) rotate(calc(var(--dir) * 10deg)) scale(0.97, 1.05); animation-timing-function: ease-in; }
+    57%       { transform: translate(calc(var(--dx) * 0.33), 0) rotate(calc(var(--dir) * 4deg)) scale(1.06, 0.92); animation-timing-function: ease-out; }
+    59%       { transform: translate(calc(var(--dx) * 0.5), -14%) rotate(calc(var(--dir) * 10deg)) scale(0.97, 1.05); animation-timing-function: ease-in; }
+    61%       { transform: translate(calc(var(--dx) * 0.67), 0) rotate(calc(var(--dir) * 4deg)) scale(1.06, 0.92); animation-timing-function: ease-out; }
+    63%       { transform: translate(calc(var(--dx) * 0.83), -16%) rotate(calc(var(--dir) * 8deg)) scale(0.97, 1.05); animation-timing-function: ease-in; }
+    65%       { transform: translate(var(--dx), 0) rotate(0) scale(1.08, 0.9); }
+    67%, 71%, 75%, 79%, 83% { transform: translate(var(--dx), 0) rotate(0) scale(1); }
+    69%, 73%, 77%, 81%      { transform: translate(var(--dx), 7%) rotate(0) scale(1); }
+    85%       { transform: translate(var(--dx), 0) rotate(-5deg) scale(1); }
+    86.5%     { transform: translate(var(--dx), 0) rotate(5deg) scale(1); }
+    88%       { transform: translate(var(--dx), 0) rotate(0) scale(1); animation-timing-function: ease-in; }
+    95%, 100% { transform: translate(var(--dx), 100%) rotate(0) scale(1); }
+}
+/* Snack stays whole like a Minecraft food item: it jerks on each nibble dip (69/73/77/81%) while
+   crumbs fly off, then vanishes on the final bite (83%) */
+@keyframes snack-life {
+    0%, 22%   { opacity: 0; transform: translateX(-50%) scale(0.6) rotate(0); }
+    25%       { opacity: 1; transform: translateX(-50%) scale(1.15) rotate(0); }
+    27%, 64%  { opacity: 1; transform: translateX(-50%) scale(1) rotate(0); }
+    65%       { opacity: 1; transform: translateX(-50%) scale(1) rotate(-12deg); }
+    66%       { opacity: 1; transform: translateX(-50%) scale(1) rotate(10deg); }
+    67%, 68%, 71%, 72%, 75%, 76%, 79%, 80%, 82.9% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0); }
+    69%, 73%, 77%, 81% { opacity: 1; transform: translate(-50%, 3px) scale(1) rotate(-8deg); }
+    83%, 100% { opacity: 0; transform: translateX(-50%) scale(1) rotate(0); }
+}
+/* One crumb: pops up and out (ease-out), then falls under "gravity" (ease-in) and fades. Starts hidden until its delay. */
+@keyframes crumb-fly {
+    0%   { opacity: 1; transform: translate(-50%, 0); animation-timing-function: ease-out; }
+    35%  { opacity: 1; transform: translate(calc(-50% + var(--x) * 0.45), var(--up)); animation-timing-function: ease-in; }
+    80%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--x)), 28px); }
+}
+.crumb { opacity: 0; animation: crumb-fly 0.7s forwards; }
+.raccoon-peek.raccoon-snack { animation: raccoon-snack 16s ease-in-out infinite; }
+.snack { animation: snack-life 16s linear forwards; }

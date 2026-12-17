@@ -1,28 +1,28 @@
-'use client';
 import Card from "@/components/ui/Card"
 import experience from "@/data/workExperience.json"
 
 export default function WorkExperience() {
     return (
-        <div className="container mx-auto text-primary mb-12">
-            <div className="flex flex-row pb-4 text-left place-content-between items-center">
-                <h1 className="text-4xl font-bold text-primary">Work Experience</h1>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                { experience.map((experience, index) => (
-                    <Card key={index} className={`flex flex-row gap-6 shadow-md`}>
-                        <div className="flex flex-col space-y-1">
-                            <div className="flex flex-col md:flex-row place-content-between">
-                                <h1 className="text-2xl">{experience.position}</h1>
-                                { experience.link && <a href={experience.link} className="bg-background text-primary hover:text-accent/75 hover:cursor-pointer px-2 py-1 text-sm w-fit mt-2 md:mt-0">Visit Website</a> }
+        <section id="experience" className="container mx-auto text-primary mb-12 scroll-mt-20">
+            <h1 className="text-4xl font-bold text-primary text-left pb-4">Work Experience</h1>
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {experience.map((job) => (
+                    <li key={job.company}>
+                        <Card className="flex flex-col gap-1 shadow-md h-full">
+                            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4 gap-y-1">
+                                <h2 className="text-2xl font-semibold">{job.position}</h2>
+                                <span className="text-sm text-muted whitespace-nowrap tabular-nums">{job.date}</span>
                             </div>
-                            <h2 className="text-xl text-muted">{experience.company} <span className="text-sm">{experience.date}</span></h2>
-                            <p className="text-muted">{experience.description}</p>
-                        </div>
-                    </Card>
+                            {job.link
+                                ? <a href={job.link} target="_blank" rel="noopener noreferrer" className="w-fit text-lg text-muted underline underline-offset-4 hover:text-accent transition-colors">
+                                    {job.company}
+                                  </a>
+                                : <span className="text-lg text-muted">{job.company}</span>}
+                            <p className="text-muted leading-relaxed">{job.description}</p>
+                        </Card>
+                    </li>
                 ))}
-            </div>
-        </div>
+            </ol>
+        </section>
     )
-
 }

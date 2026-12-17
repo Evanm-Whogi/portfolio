@@ -5,22 +5,77 @@
         "color": "#F23131",
         "date": "Jan 2026 - Ongoing",
         "description": "HydraManga is a modern, user-friendly platform for manga lovers. The app offers a seamless experience for discovering new manga, tracking reading progress, and managing personal collections. With a clean and intuitive interface, automatic chapter importing and metadata fetching, and a robust library management system.",
-        "pills": ["HTML/CSS", "React (Next.js)", "Tailwind CSS", "TypeScript", "DrizzleORM", "Websockets", "Redis", "NodeJs (Express)"],
+        "pills": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Express",
+            "PostgreSQL",
+            "DrizzleORM",
+            "Redis",
+            "Socket.io",
+            "Grafana"
+        ],
         "images": [
             {
                 "src": "/images/projects/manga/manga-home.jpg",
-                "alt": "Manga Index"
+                "alt": "Homepage — hero, trending, and recently updated"
             },
             {
-                "src": "/images/projects/manga/manga-profile.png",
-                "alt": "Manga History"
+                "src": "/images/projects/manga/manga-overview.png",
+                "alt": "Series page — details, chapters, and tracking"
+            },
+            {
+                "src": "/images/projects/manga/manga-discover.jpg",
+                "alt": "Discover catalog with filters"
+            },
+            {
+                "src": "/images/projects/manga/manga-lists.jpg",
+                "alt": "Bookmarks and reading library"
             },
             {
                 "src": "/images/projects/manga/manga-read.png",
-                "alt": "Manga Read"
+                "alt": "In-browser manga reader"
+            },
+            {
+                "src": "/images/projects/manga/manga-profile.png",
+                "alt": "Public profile with stats and badges"
             }
         ]
-
+    },
+    {
+        "name": "HopCompass",
+        "link": "https://github.com/Evanm-Whogi/hopCompass",
+        "color": "#2F80ED",
+        "date": "Nov 2026 - Ongoing",
+        "description": "HopCompass brings the world's network testing infrastructure together in one place. Explore thousands of Ookla Speedtest servers, iperf3 endpoints, and RIPE Atlas probes on an interactive global map, with round-the-clock health monitoring, uptime history, and online traceroute/MTR from probes worldwide.",
+        "pills": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "PostgreSQL",
+            "DrizzleORM",
+            "MapLibre",
+            "Three.js"
+        ],
+        "images": [
+            {
+                "src": "/images/projects/hopcompass/banner.png",
+                "alt": "HopCompass banner"
+            },
+            {
+                "src": "/images/projects/hopcompass/home.png",
+                "alt": "Homepage — global endpoint stats and recent servers"
+            },
+            {
+                "src": "/images/projects/hopcompass/explore.png",
+                "alt": "Explore map with server filters"
+            },
+            {
+                "src": "/images/projects/hopcompass/trace.png",
+                "alt": "Traceroute / MTR from RIPE Atlas probes"
+            }
+        ]
     },
     {
         "name": "AllTheJars",
@@ -28,7 +83,13 @@
         "color": "#18982B",
         "date": "November 2025",
         "description": "AllTheJars is your ultimate hub for Minecraft downloads, offering direct access to every official and modded Minecraft jar. Designed for both server owners and players, AllTheJars ensures authenticity, reliability, and convenience by providing files directly from their original sources, we never host files ourselves.",
-        "pills": ["HTML/CSS", "React (Next.js)", "Tailwind CSS", "TypeScript", "DrizzleORM"],
+        "pills": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "PostgreSQL",
+            "DrizzleORM"
+        ],
         "images": [
             {
                 "src": "/images/projects/atj/index.png",
@@ -50,7 +111,11 @@
         "color": "#0FBA6C",
         "date": "April 2025 - April 2025",
         "description": "LucaHostingTemplate is a clean and game focused starting point for building a hosting provider website. It's designed to be simple, responsive, and SEO-optimized, so you can quickly launch a professional hosting site.",
-        "pills": ["HTML/CSS", "React (Next.js)", "Tailwind CSS", "TypeScript"],
+        "pills": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS"
+        ],
         "images": [
             {
                 "src": "/images/projects/luca/index.png",
@@ -72,7 +137,15 @@
         "color": "#FA4033",
         "date": "July 2024 - Oct 2024",
         "description": "ChitShTools is your go-to hub for a diverse collection of practical tools and scripts designed to simplify everyday tasks. Frustrated by the need to search for and utilize multiple websites for various utilities, I created ChitShTools to provide a comprehensive solution.",
-        "pills": ["HTML/CSS", "VueJs", "Express (NodeJs)", "Tailwind CSS", "TypeScript", "Sequelize"],
+        "pills": [
+            "Vue",
+            "JavaScript",
+            "Tailwind CSS",
+            "Express",
+            "MySQL",
+            "Sequelize",
+            "Socket.io"
+        ],
         "images": [
             {
                 "src": "/images/projects/chitShTools/index.png",
@@ -89,33 +162,16 @@
         ]
     },
     {
-        "name": "GuildGuard",
-        "color": "#B1CD31",
-        "date": "Dec 2024 - Ongoing",
-        "description": " GuildSense employs advanced sentiment analysis to monitor and evaluate user messages in real time. By assigning sentiment scores to message content, it facilitates automated moderation actions, ensuring a positive and respectful community.",
-        "pills": ["HTML/CSS", "VueJs", "Express (NodeJs)", "Tailwind CSS", "TypeScript", "DrizzleORM"],
-        "images": [
-            {
-                "src": "/images/projects/guildGuard/index.png",
-                "alt": "GuildGuard Index"
-            },
-            {
-                "src": "/images/projects/guildGuard/messages.png",
-                "alt": "GuildGuard Messages"
-            },
-            {
-                "src": "/images/projects/guildGuard/weights.png",
-                "alt": "GuildGuard Weights"
-            }
-        ]
-    },
-    {
         "name": "Bru Hosting Template",
         "link": "https://github.com/Evanm-Whogi/BruHostingTemplate",
         "color": "#6345f1",
         "date": "April 2025",
         "description": "BruHostingTemplate is a clean and professional starting point for building a hosting provider website. It’s designed to be simple, responsive, and SEO-optimized, so you can quickly launch a professional hosting site.",
-        "pills": ["HTML/CSS", "React (Next.js)", "Tailwind CSS", "TypeScript"],
+        "pills": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS"
+        ],
         "images": [
             {
                 "src": "/images/projects/bru/index.png",

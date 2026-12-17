@@ -2,7 +2,8 @@ import Script from "next/script";
 import "@/styles/globals.css";
 import Footer from "@/components/layout/Footer";
 import ThemeProvider from "@/components/theme/ThemeProvider";
-import ThemeToggle from "@/components/theme/ThemeToggle";
+import Navbar from "@/components/layout/Navbar";
+import RaccoonBackdrop from "@/components/layout/RaccoonBackdrop";
 
 export const metadata = {
   metadataBase: new URL("https://chit.sh"),
@@ -47,9 +48,9 @@ export const metadata = {
       "Computer science student, software developer, and system administrator building full-stack applications, infrastructure, and clean digital experiences.",
     images: [
       {
-        url: "/logo.png",
-        width: 960,
-        height: 540,
+        url: "/images/logo.png",
+        width: 632,
+        height: 594,
         alt: "Evan Miller — Software Developer & System Administrator",
       },
     ],
@@ -60,7 +61,7 @@ export const metadata = {
     title: "Evan Miller | Software Developer & System Administrator",
     description:
       "Computer science student, software developer, and system administrator building full-stack applications and reliable infrastructure.",
-    images: ["/logo.png"],
+    images: ["/images/logo.png"],
   },
 
   robots: {
@@ -73,13 +74,15 @@ const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(
 
 export default function RootLayout({children}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className="motion-safe:scroll-smooth" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="bg-background text-primary min-h-screen flex flex-col">
+      {/* suppressHydrationWarning: extensions like Grammarly add attributes to <body> before React hydrates */}
+      <body className="bg-background text-primary min-h-screen flex flex-col" suppressHydrationWarning>
         <ThemeProvider>
-          <ThemeToggle />
+          <RaccoonBackdrop />
+          <Navbar />
           <main className="flex-1">
             {children}
           </main>

@@ -3,22 +3,26 @@
         {
             "name": "Typescript",
             "color": "#007ACC",
-            "image": "devicon:typescript"
+            "image": "devicon:typescript",
+            "topic": "typescript"
         },
         {
             "name": "NextJs",
             "color": "#000000",
-            "image": "devicon:nextjs"
+            "image": "devicon:nextjs",
+            "topic": "nextjs"
         },
         {
             "name": "Node",
             "color": "#55A345",
-            "image": "devicon:nodejs"
+            "image": "devicon:nodejs",
+            "topic": "nodejs"
         },
         {
             "name": "PHP",
             "color": "#777BB3",
-            "image": "devicon:php"
+            "image": "devicon:php",
+            "topic": "php"
         },
         {
             "name": "Laravel",
@@ -28,34 +32,40 @@
         {
             "name": "Express",
             "color": "#000000",
-            "image": "devicon:express"
+            "image": "devicon:express",
+            "topic": "express"
         }
     ],
     "frontend": [
         {
             "name": "React",
             "color": "#007ACC",
-            "image": "devicon:react"
+            "image": "devicon:react",
+            "topic": "react"
         },
         {
             "name": "Vue",
             "color": "#4FC08D",
-            "image": "devicon:vuejs"
+            "image": "devicon:vuejs",
+            "topic": "vue"
         },
         {
             "name": "Typescript",
             "color": "#007ACC",
-            "image": "devicon:typescript"
+            "image": "devicon:typescript",
+            "topic": "typescript"
         },
         {
             "name": "EJS",
             "color": "#90A93A",
-            "image": "vscode-icons:file-type-ejs"
+            "image": "vscode-icons:file-type-ejs",
+            "topic": "ejs"
         },
         {
             "name": "Tailwind CSS",
             "color": "#06B6D4",
-            "image": "devicon:tailwindcss"
+            "image": "devicon:tailwindcss",
+            "topic": "tailwindcss"
         },
         {
             "name": "Bootstrap",
@@ -77,7 +87,8 @@
         {
             "name": "Docker",
             "color": "#2496ED",
-            "image": "devicon:docker"
+            "image": "devicon:docker",
+            "topic": "docker"
         },
         {
             "name": "Proxmox",
