@@ -27,7 +27,7 @@ The site presents my work experience, featured projects and technical stack, plu
 
 ### Prerequisites
 
-- Node.js 24.22.1 or later
+- Node.js 26.15.1 or later
 
 ### Local development
 

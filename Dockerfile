@@ -1,5 +1,5 @@
 # Step 1: Use the official Node.js image as the base
-FROM node:24.22.1-alpine
+FROM node:26.15.1-alpine
 
 # Step 2: Set the working directory
 WORKDIR /app
